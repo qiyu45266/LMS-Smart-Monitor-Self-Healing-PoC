@@ -1,10 +1,8 @@
 # LMS Smart Monitor + Self-Healing — PoC
 
-A small two-week proof-of-concept that mirrors the experimental harness
+A small proof-of-concept that mirrors the experimental harness
 pattern used by **USI STAR Lab** for failure prediction on Learning
-Management Systems. Built as preparatory work for a Master's thesis
-application under **Prof. Mauro Pezzè** (supervisor) and **Rahim Heydarov**
-(co-supervisor).
+Management Systems.
 
 The PoC is intentionally small in scope: its purpose is to demonstrate
 that the candidate has internalised the full empirical loop
