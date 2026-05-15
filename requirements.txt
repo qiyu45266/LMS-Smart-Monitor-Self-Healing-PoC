@@ -1,0 +1,9 @@
+locust==2.27.0
+prometheus-client==0.20.0
+requests==2.32.3
+numpy==1.26.4
+pandas==2.2.2
+pyarrow==16.1.0
+scikit-learn==1.5.0
+joblib==1.4.2
+rich==13.7.1

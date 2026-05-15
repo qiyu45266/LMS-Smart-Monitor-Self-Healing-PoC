@@ -1,0 +1,64 @@
+# Compose stack for the LMS Smart Monitor PoC.
+# Project name is `lms` (see Makefile: `-p lms`), so containers get
+# deterministic names: lms_moodle, lms_mariadb, etc.
+services:
+  mariadb:
+    image: bitnamilegacy/mariadb:11.8.3
+    container_name: lms_mariadb
+    environment:
+      MARIADB_ROOT_PASSWORD: rootpass
+      MARIADB_USER: bn_moodle
+      MARIADB_PASSWORD: bn_moodle
+      MARIADB_DATABASE: bitnami_moodle
+      MARIADB_CHARACTER_SET: utf8mb4
+      MARIADB_COLLATE: utf8mb4_unicode_ci
+    volumes:
+      - mariadb_data:/bitnami/mariadb
+    networks: [lmsnet]
+    mem_limit: 1g
+
+  moodle:
+    image: bitnamilegacy/moodle:5.0.2
+    container_name: lms_moodle
+    depends_on: [mariadb]
+    environment:
+      MOODLE_DATABASE_HOST: mariadb
+      MOODLE_DATABASE_USER: bn_moodle
+      MOODLE_DATABASE_PASSWORD: bn_moodle
+      MOODLE_DATABASE_NAME: bitnami_moodle
+      MOODLE_USERNAME: admin
+      MOODLE_PASSWORD: admin12345
+      MOODLE_EMAIL: admin@example.com
+      MOODLE_SITE_NAME: PoC LMS
+    ports:
+      - "8080:8080"
+    volumes:
+      - moodle_data:/bitnami/moodle
+      - moodledata_data:/bitnami/moodledata
+    networks: [lmsnet]
+    mem_limit: 2g
+    cap_add:
+      - SYS_PTRACE
+
+  redis:
+    image: bitnamilegacy/redis:8.2.1
+    container_name: lms_redis
+    environment:
+      ALLOW_EMPTY_PASSWORD: "yes"
+    networks: [lmsnet]
+    mem_limit: 512m
+
+  # NOTE: cAdvisor + Prometheus were dropped from the MVD because cAdvisor
+  # under Colima does not enrich metrics with docker labels (id-only).
+  # The PoC instead collects via `docker stats` directly from the host;
+  # see collector/scrape.py. The thesis-time harness should restore a
+  # proper telemetry stack matching STAR Lab's pipeline.
+
+volumes:
+  mariadb_data:
+  moodle_data:
+  moodledata_data:
+
+networks:
+  lmsnet:
+    driver: bridge

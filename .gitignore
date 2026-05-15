@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+results/raw/*
+results/dataset.npz
+results/rf.joblib
+results/mape_k.jsonl
+!results/.gitkeep
+!results/raw/.gitkeep
